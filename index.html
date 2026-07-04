@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI narration test — kids' story (ElevenLabs)</title>
+<script>
+  (function(){
+    var p = new URLSearchParams(location.search);
+    var l = (p.get('lang')||'en').toLowerCase();
+    document.documentElement.setAttribute('data-lang', l==='pl' ? 'pl' : 'en');
+    var t = (p.get('theme')||'').toLowerCase();
+    if (t==='dark'||t==='light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f4f6f9; --panel:#ffffff; --ink:#1a1f27; --muted:#5a6674; --line:#dde3ea;
+    --idbg:#eef1f5; --rule:#cbd5e1; --ctrl-bg:#ffffff;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0e1218; --panel:#161c24; --ink:#e6edf3; --muted:#9aa7b8; --line:#263140;
+    --idbg:#202934; --rule:#2b3947; --ctrl-bg:#161c24;
+  }}
+  :root[data-theme="light"]{
+    --bg:#f4f6f9; --panel:#ffffff; --ink:#1a1f27; --muted:#5a6674; --line:#dde3ea;
+    --idbg:#eef1f5; --rule:#cbd5e1; --ctrl-bg:#ffffff;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1218; --panel:#161c24; --ink:#e6edf3; --muted:#9aa7b8; --line:#263140;
+    --idbg:#202934; --rule:#2b3947; --ctrl-bg:#161c24;
+  }
+  :root[data-lang="pl"] [lang="en"]{display:none!important}
+  :root[data-lang="en"] [lang="pl"]{display:none!important}
+
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55;
+    max-width:860px; margin:0 auto; padding:22px 18px 70px; color:var(--ink); background:var(--bg);}
+  .controls{display:flex; gap:8px; justify-content:flex-end; margin-bottom:10px;}
+  .ctrl{font:600 12px/1 system-ui; padding:7px 12px; border-radius:20px; cursor:pointer;
+    background:var(--ctrl-bg); color:var(--ink); border:1px solid var(--line);}
+  .ctrl:hover{border-color:var(--muted)}
+  h1{font-size:23px; margin:0 0 6px; text-wrap:balance}
+  h2.sec{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:28px 0 12px}
+  .sub{color:var(--muted); margin:0 0 8px; font-size:14px}
+  .panel,.card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:15px 18px; margin-bottom:14px}
+  code,.id{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px}
+  .id{background:var(--idbg); padding:1px 6px; border-radius:5px}
+  .voice{display:grid; grid-template-columns:150px 1fr; gap:4px 14px; padding:9px 0; border-top:1px solid var(--line); font-size:13.5px}
+  .voice:first-of-type{border-top:none}
+  .voice .nm{font-weight:700}
+  .voice .meta{color:var(--muted)}
+  .card h3{font-size:15px; margin:0 0 8px; font-family:ui-monospace,Menlo,Consolas,monospace}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+  .b{font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; white-space:nowrap; background:rgba(127,127,127,.16); color:var(--muted)}
+  .b.v3{background:rgba(56,189,248,.18); color:#0ea5e9} .b.v2{background:rgba(148,163,184,.22); color:var(--muted)}
+  .b.ttv{background:rgba(139,92,246,.20); color:#8b5cf6} .b.drama{background:rgba(248,113,113,.20); color:#ef4444}
+  .b.narr{background:rgba(52,211,153,.20); color:#10b981} .b.design{background:rgba(251,191,36,.22); color:#e0930b}
+  .desc{font-size:13.5px; color:var(--muted); margin:0 0 12px}
+  .script{font-size:14.5px; line-height:1.65; padding-left:14px; border-left:3px solid var(--rule); color:var(--ink)}
+  audio{width:100%; height:40px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="controls">
+    <button id="langBtn" class="ctrl" type="button">PL</button>
+    <button id="themeBtn" class="ctrl" type="button" aria-label="theme">◐</button>
+  </div>
+
+  <h1><span lang="en">AI narration test — a kids' educational story</span><span lang="pl">Test narracji AI — bajka edukacyjna dla dzieci</span></h1>
+  <p class="sub"><span lang="en">The same ~30–90s opening of an early-reader story (narrator + three characters), read by ElevenLabs voices. I'm comparing single-narrator vs full-cast, library voices vs designed voices, and whether dialogue tags are dramatized or narrated. Which works best for a 4–10 y/o audiobook?</span><span lang="pl">Ten sam ~30–90 s początek bajki dla młodszych dzieci (narrator + troje bohaterów), czytany głosami ElevenLabs. Porównuję: jeden lektor vs pełna obsada, głosy z biblioteki vs zaprojektowane, oraz czy znaczniki dialogowe są dramatyzowane czy czytane. Co brzmi najlepiej dla audiobooka dla 4–10-latków?</span></p>
+
+  <h2 class="sec"><span lang="en">Glossary</span><span lang="pl">Słowniczek</span></h2>
+  <div class="panel">
+    <p class="desc" style="margin:0" lang="en">
+      <b>Format</b> — <em>Single narrator</em>: one voice reads everything and acts out the characters.
+      <em>Full-cast</em>: one distinct voice per character (ElevenLabs <code>text-to-dialogue</code>).<br>
+      <b>Dialogue tags</b> — the "he said / she asked" speech attributions.
+      <span class="b drama">Dramatized</span> = tags dropped, the change of voice signals the speaker (audio-drama style).
+      <span class="b narr">Narrated</span> = the narrator reads the tags aloud (audiobook style).<br>
+      <b>Source</b> — <em>Library</em> = public voice from the ElevenLabs Voice Library · <em>Premade</em> = ElevenLabs stock voice ·
+      <em>Designed</em> = generated with <b>Voice Design v3</b> (<code>eleven_ttv_v3</code>), a synthetic voice built from a text prompt (clean, no recording noise, ours).
+    </p>
+    <p class="desc" style="margin:0" lang="pl">
+      <b>Format</b> — <em>Jeden lektor</em>: jeden głos czyta wszystko i odgrywa postacie.
+      <em>Pełna obsada</em>: osobny głos na postać (ElevenLabs <code>text-to-dialogue</code>).<br>
+      <b>Znaczniki dialogowe</b> — atrybucje „powiedział / zapytała".
+      <span class="b drama">Dramatyzacja</span> = pominięte, mówcę zdradza zmiana głosu (styl słuchowiska).
+      <span class="b narr">Czytane</span> = narrator czyta atrybucje na głos (styl audiobooka).<br>
+      <b>Źródło</b> — <em>Biblioteka</em> = publiczny głos z ElevenLabs Voice Library · <em>Premade</em> = głos stockowy ElevenLabs ·
+      <em>Zaprojektowany</em> = wygenerowany przez <b>Voice Design v3</b> (<code>eleven_ttv_v3</code>), głos syntetyczny z opisu tekstowego (czysty, bez szumu, nasz).
+    </p>
+  </div>
+
+  <h2 class="sec"><span lang="en">The variants</span><span lang="pl">Warianty</span></h2>
+
+  <div class="card">
+    <h3>1 · <span lang="en">Single narrator (library)</span><span lang="pl">Jeden lektor (biblioteka)</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b"><span lang="en">Single narrator</span><span lang="pl">Jeden lektor</span></span><span class="b narr"><span lang="en">Dialogue tags: narrated</span><span lang="pl">Znaczniki: czytane</span></span><span class="b">96 s</span></div>
+    <p class="desc"><span lang="en">Voice: <b>Anna</b> (<span class="id">Cx2PEJFdr8frSuUVB6yZ</span>) reads the whole piece and acts out the characters. Inline v3 emotion tags.</span><span lang="pl">Głos: <b>Anna</b> (<span class="id">Cx2PEJFdr8frSuUVB6yZ</span>) czyta całość i odgrywa postacie. Tagi emocji v3 inline.</span></p>
+    <audio controls preload="none" src="v3-single-oldlong.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>2 · <span lang="en">Full-cast, dramatized (library)</span><span lang="pl">Pełna obsada, dramatyzacja (biblioteka)</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b">text-to-dialogue</span><span class="b drama"><span lang="en">Dialogue tags: dramatized</span><span lang="pl">Znaczniki: dramatyzacja</span></span><span class="b"><span lang="en">+ v3 audio tags</span><span lang="pl">+ tagi v3</span></span><span class="b">45 s</span></div>
+    <p class="desc"><span lang="en">Library cast: Anna · Jessica · Liam · Michael. Native multi-voice; delivery shaped by v3 emotion tags.</span><span lang="pl">Obsada biblioteczna: Anna · Jessica · Liam · Michael. Natywny multi-voice; ekspresja przez tagi v3.</span></p>
+    <audio controls preload="none" src="v3-multi-cut.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>3 · <span lang="en">Full-cast, narrated (library)</span><span lang="pl">Pełna obsada, czytane (biblioteka)</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b">text-to-dialogue</span><span class="b narr"><span lang="en">Dialogue tags: narrated</span><span lang="pl">Znaczniki: czytane</span></span><span class="b"><span lang="en">no tags</span><span lang="pl">bez tagów</span></span><span class="b">45 s</span></div>
+    <p class="desc"><span lang="en">Same library cast, but the narrator reads "she said." / "he asked with a smile." — audiobook style.</span><span lang="pl">Ta sama obsada, ale narrator czyta „she said." / „he asked with a smile." — styl audiobooka.</span></p>
+    <audio controls preload="none" src="v3-multi-kept.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>4 · <span lang="en">Full-cast, older model (library)</span><span lang="pl">Pełna obsada, starszy model (biblioteka)</span></h3>
+    <div class="badges"><span class="b v2">eleven_multilingual_v2</span><span class="b"><span lang="en">manual + stitching</span><span lang="pl">ręcznie + sklejanie</span></span><span class="b drama"><span lang="en">Dialogue tags: dramatized</span><span lang="pl">Znaczniki: dramatyzacja</span></span><span class="b"><span lang="en">no tags</span><span lang="pl">bez tagów</span></span><span class="b">50 s</span></div>
+    <p class="desc"><span lang="en">Library cast on the older model — no dialogue mode, no emotion tags → generated per-segment and stitched. Baseline (flatter).</span><span lang="pl">Obsada biblioteczna na starszym modelu — brak trybu dialog i tagów → segmenty osobno + sklejenie. Baseline (płaski).</span></p>
+    <audio controls preload="none" src="v2-multi-manual.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>5 · <span lang="en">Full-cast, dramatized — longer take (library)</span><span lang="pl">Pełna obsada, dramatyzacja — dłuższe (biblioteka)</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b">text-to-dialogue</span><span class="b drama"><span lang="en">Dialogue tags: dramatized</span><span lang="pl">Znaczniki: dramatyzacja</span></span><span class="b"><span lang="en">+ tags</span><span lang="pl">+ tagi</span></span><span class="b"><span lang="en">80 s · longer</span><span lang="pl">80 s · dłuższe</span></span></div>
+    <p class="desc"><span lang="en">Library cast, earlier settings (before tuning). Kept for reference.</span><span lang="pl">Obsada biblioteczna, wcześniejsze ustawienia. Dla porównania.</span></p>
+    <audio controls preload="none" src="v3-multi-cut-oldlong.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>6 · <span lang="en">Full-cast, designed voices — Narrator X</span><span lang="pl">Pełna obsada, głosy zaprojektowane — Narrator X</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b ttv">Voice Design v3</span><span class="b design"><span lang="en">Designed cast</span><span lang="pl">Obsada zaprojektowana</span></span><span class="b drama"><span lang="en">Dialogue tags: dramatized</span><span lang="pl">Znaczniki: dramatyzacja</span></span><span class="b"><span lang="en">+ tags</span><span lang="pl">+ tagi</span></span><span class="b">50 s</span></div>
+    <p class="desc"><span lang="en">Full designed cast: <b>LEA Narrator X</b> (<span class="id">eSuCTtmseRbe5h4SUdBG</span>) + LEA Sophie / Jack / Niko. All synthetic (Voice Design v3): clean (−77…−83 dB), native to v3, fully owned.</span><span lang="pl">Pełna obsada zaprojektowana: <b>LEA Narrator X</b> (<span class="id">eSuCTtmseRbe5h4SUdBG</span>) + LEA Sophie / Jack / Niko. Wszystkie syntetyczne (Voice Design v3): czyste (−77…−83 dB), natywnie v3, w pełni nasze.</span></p>
+    <audio controls preload="none" src="dialogue-v3-designed-run02.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <h3>7 · <span lang="en">Full-cast, designed voices — Narrator Y</span><span lang="pl">Pełna obsada, głosy zaprojektowane — Narrator Y</span></h3>
+    <div class="badges"><span class="b v3">eleven_v3</span><span class="b ttv">Voice Design v3</span><span class="b design"><span lang="en">Designed cast</span><span lang="pl">Obsada zaprojektowana</span></span><span class="b drama"><span lang="en">Dialogue tags: dramatized</span><span lang="pl">Znaczniki: dramatyzacja</span></span><span class="b"><span lang="en">+ tags</span><span lang="pl">+ tagi</span></span><span class="b">45 s</span></div>
+    <p class="desc"><span lang="en">Same cast, different narrator: <b>LEA Narrator Y</b> (<span class="id">yWMS9j900FW663AFE02E</span>) + LEA Sophie / Jack / Niko.</span><span lang="pl">Ta sama obsada, inny narrator: <b>LEA Narrator Y</b> (<span class="id">yWMS9j900FW663AFE02E</span>) + LEA Sophie / Jack / Niko.</span></p>
+    <audio controls preload="none" src="dialogue-v3-designed-run01.mp3"></audio>
+  </div>
+
+  <h2 class="sec"><span lang="en">The script (what's read)</span><span lang="pl">Tekst (co jest czytane)</span></h2>
+  <div class="panel">
+    <p class="desc" style="margin:0 0 10px" lang="en">The ~30-second opening scene most clips read (variants 2–4, 6–7). Variants 1 &amp; 5 read a longer take of the same opening.</p>
+    <p class="desc" style="margin:0 0 10px" lang="pl">~30-sekundowa scena otwierająca, którą czyta większość klipów (warianty 2–4, 6–7). Warianty 1 i 5 czytają dłuższą wersję. Tekst pozostaje po angielsku — tak jak audio.</p>
+    <div class="script">
+      It was a quiet morning, and outside the air smelled of wet grass. Sophie stood by the window, wrinkling her nose.<br><br>
+      "Hmmm… it's raining again," she said. "But where does rain actually come from?"<br><br>
+      Just then, Jack came running into the room, carrying a box full of sticks, little cups, and rubber bands.<br><br>
+      "Sophie! Do you want to see my new mini-umbrella for ants?"<br><br>
+      "First we need to discover something more important — where rain comes from."<br><br>
+      A reddish tail slid out from behind the armchair, and a moment later Niko the fox appeared.<br><br>
+      "Did I hear the word 'discover'?" he asked with a smile. "That sounds like a job for the Little Explorers Academy."
+    </div>
+  </div>
+
+  <h2 class="sec"><span lang="en">The voices (with ElevenLabs IDs)</span><span lang="pl">Głosy (z ID ElevenLabs)</span></h2>
+
+  <div class="panel">
+    <div class="voice"><div class="nm">Anna</div><div><span class="id">Cx2PEJFdr8frSuUVB6yZ</span><br><span class="meta"><span lang="en">Library (professional clone) · "Children's Book Narrator" · young midwestern American female, upbeat, kid-friendly. Role: <b>Narrator</b> (library cast). Note: audible noise floor (~−60 dB).</span><span lang="pl">Biblioteka (klon profesjonalny) · „Children's Book Narrator" · młoda Amerykanka (midwest), pogodna, dziecięco-przyjazna. Rola: <b>Narrator</b> (obsada biblioteczna). Uwaga: słyszalny szum tła (~−60 dB).</span></span></div></div>
+    <div class="voice"><div class="nm">Jessica</div><div><span class="id">cgSgspJ2msm6clMCkdW9</span><br><span class="meta"><span lang="en">Premade ElevenLabs voice · young American female, playful/bright/warm. Role: <b>Sophie</b> (library cast).</span><span lang="pl">Głos stockowy ElevenLabs · młoda Amerykanka, żywa/jasna/ciepła. Rola: <b>Sophie</b> (obsada biblioteczna).</span></span></div></div>
+    <div class="voice"><div class="nm">Liam</div><div><span class="id">TX3LPaxmHKxFdv7VOQHJ</span><br><span class="meta"><span lang="en">Premade ElevenLabs voice · young American male, energetic. Role: <b>Jack</b> (library cast).</span><span lang="pl">Głos stockowy ElevenLabs · młody Amerykanin, energiczny. Rola: <b>Jack</b> (obsada biblioteczna).</span></span></div></div>
+    <div class="voice"><div class="nm">Michael C. Vincent</div><div><span class="id">WyxfC66zZ4F16RqcMMHI</span><br><span class="meta"><span lang="en">Library (professional clone) · "Children's Books" · middle-aged American male, warm &amp; gentle. Role: <b>Niko</b> (library cast).</span><span lang="pl">Biblioteka (klon profesjonalny) · „Children's Books" · Amerykanin w średnim wieku, ciepły i łagodny. Rola: <b>Niko</b> (obsada biblioteczna).</span></span></div></div>
+  </div>
+
+  <div class="panel">
+    <div class="voice"><div class="nm">LEA Narrator X</div><div><span class="id">eSuCTtmseRbe5h4SUdBG</span><br><span class="meta"><span lang="en">Designed (Voice Design v3) · American female children's-book narrator. Prompt: <em>"Perfect audio quality, crisp clear studio recording. Bright warm American woman, friendly children's-book narrator, articulate, medium pitch, natural pacing."</em> ~188 Hz.</span><span lang="pl">Zaprojektowany (Voice Design v3) · Amerykanka, narratorka książek dla dzieci. Prompt: <em>"Perfect audio quality, crisp clear studio recording. Bright warm American woman, friendly children's-book narrator, articulate, medium pitch, natural pacing."</em> ~188 Hz.</span></span></div></div>
+    <div class="voice"><div class="nm">LEA Narrator Y</div><div><span class="id">yWMS9j900FW663AFE02E</span><br><span class="meta"><span lang="en">Designed (Voice Design v3) · American female children's-book narrator. Prompt: <em>"Perfect audio quality. Warm middle-aged American woman, gentle children's-book narrator, calm and clear, medium pitch, natural storytelling pacing."</em> ~176 Hz.</span><span lang="pl">Zaprojektowany (Voice Design v3) · Amerykanka, narratorka książek dla dzieci. Prompt: <em>"Perfect audio quality. Warm middle-aged American woman, gentle children's-book narrator, calm and clear, medium pitch, natural storytelling pacing."</em> ~176 Hz.</span></span></div></div>
+    <div class="voice"><div class="nm">LEA Sophie</div><div><span class="id">5ImxjKzbUdXL11CmyTVT</span><br><span class="meta"><span lang="en">Designed. Prompt: <em>"Youthful bright American woman, cheerful curious and eager, high-pitched lively, playful."</em> ~279 Hz. (Child voices are blocked by ElevenLabs safety → described as a youthful adult.)</span><span lang="pl">Zaprojektowany. Prompt: <em>"Youthful bright American woman, cheerful curious and eager, high-pitched lively, playful."</em> ~279 Hz. (Głosy dzieci blokuje polityka ElevenLabs → opis „youthful adult".)</span></span></div></div>
+    <div class="voice"><div class="nm">LEA Jack</div><div><span class="id">tVog68nnxRWUCiZ1UNHK</span><br><span class="meta"><span lang="en">Designed. Prompt: <em>"Youthful upbeat American man, playful and bouncy, bright high-pitched energetic, fast enthusiastic."</em> ~283 Hz.</span><span lang="pl">Zaprojektowany. Prompt: <em>"Youthful upbeat American man, playful and bouncy, bright high-pitched energetic, fast enthusiastic."</em> ~283 Hz.</span></span></div></div>
+    <div class="voice"><div class="nm">LEA Niko</div><div><span class="id">TxRDq3DT0rndjeA3bkxo</span><br><span class="meta"><span lang="en">Designed. Prompt: <em>"Warm gentle wise older man, kind fox mentor and storyteller, low calm pitch, soft reassuring."</em> ~135 Hz — deep, warm.</span><span lang="pl">Zaprojektowany. Prompt: <em>"Warm gentle wise older man, kind fox mentor and storyteller, low calm pitch, soft reassuring."</em> ~135 Hz — niski, ciepły.</span></span></div></div>
+  </div>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var langBtn = document.getElementById('langBtn');
+    var themeBtn = document.getElementById('themeBtn');
+    function refresh(){ langBtn.textContent = root.getAttribute('data-lang')==='pl' ? 'EN' : 'PL'; }
+    refresh();
+    langBtn.addEventListener('click', function(){
+      root.setAttribute('data-lang', root.getAttribute('data-lang')==='pl' ? 'en' : 'pl');
+      root.setAttribute('lang', root.getAttribute('data-lang'));
+      refresh();
+    });
+    themeBtn.addEventListener('click', function(){
+      var cur = root.getAttribute('data-theme');
+      var osDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = cur ? cur==='dark' : osDark;
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+  })();
+</script>
+</body>
+</html>
